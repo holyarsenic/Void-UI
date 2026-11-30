@@ -8,7 +8,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Documentation",
   description:
-    "Learn how to set up your project and use Void UI with Tailwind CSS and Motion.",
+    "Learn how to set up your project and use Void UI with Tailwind CSS, Motion, Lucide icons, and Three.js.",
 };
 
 const sections = [
@@ -72,32 +72,62 @@ export default config;`}
   {
     id: "motion",
     number: "03",
-    title: "Install Motion",
+    title: "Install Motion & Icons",
     content: (
       <>
         <p className="mb-5 text-white/50">
-          Void UI uses Motion for animations and interactive components.
+          Void UI uses Motion for animations and Lucide React for icons.
         </p>
 
         <CodeBlock language="bash">
-          {`npm install motion`}
+          {`npm install motion lucide-react`}
         </CodeBlock>
 
         <p className="mb-3 mt-6 text-sm text-white/40">
-          Import Motion like this:
+          Import Motion and icons like this:
         </p>
 
         <CodeBlock language="tsx">
           {`"use client";
 
-import { motion } from "motion/react";`}
+import { motion } from "motion/react";
+import { Sparkles } from "lucide-react";`}
+        </CodeBlock>
+      </>
+    ),
+  },
+  {
+    id: "three",
+    number: "04",
+    title: "3D Components (Three.js)",
+    content: (
+      <>
+        <p className="mb-5 text-white/50">
+          Standard UI components and subtle 3D tilt effects use Tailwind CSS and
+          Motion. When you explicitly ask for a 3D structure (such as a 3D
+          Earth, globe, or interactive 3D scene), Void UI generates it using
+          Three.js.
+        </p>
+
+        <CodeBlock language="bash">
+          {`npm install three
+npm install -D @types/three`}
+        </CodeBlock>
+
+        <p className="mb-3 mt-6 text-sm text-white/40">
+          Three.js and OrbitControls are supported directly in Live Preview:
+        </p>
+
+        <CodeBlock language="tsx">
+          {`import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";`}
         </CodeBlock>
       </>
     ),
   },
   {
     id: "javascript",
-    number: "04",
+    number: "05",
     title: "JavaScript / React",
     content: (
       <>
@@ -112,14 +142,14 @@ import { motion } from "motion/react";`}
           <li>• Arrays and objects</li>
           <li>• JSX</li>
           <li>• React components and props</li>
-          <li>• React state</li>
+          <li>• React state and refs</li>
         </ul>
       </>
     ),
   },
   {
     id: "component",
-    number: "05",
+    number: "06",
     title: "Your first component",
     content: (
       <>
@@ -149,7 +179,7 @@ export default function Example() {
   },
   {
     id: "void-ui",
-    number: "06",
+    number: "07",
     title: "Using Void UI",
     content: (
       <>
@@ -158,23 +188,23 @@ export default function Example() {
         </p>
 
         <ol className="space-y-3 text-sm text-white/50">
-          <li>1. Generate a component with a prompt.</li>
-          <li>2. Copy the generated code.</li>
-          <li>3. Install any dependencies it requires.</li>
-          <li>4. Add the component to your project.</li>
-          <li>5. Customize it however you want.</li>
+          <li>1. Generate a component with a clear prompt (mention 3D if you want a Three.js scene).</li>
+          <li>2. Test it interactively in the Live Preview.</li>
+          <li>3. Copy the generated code.</li>
+          <li>4. Install any dependencies it uses (Motion, Lucide, or Three.js).</li>
+          <li>5. Add the component to your project and customize it.</li>
         </ol>
       </>
     ),
   },
   {
     id: "client",
-    number: "07",
+    number: "08",
     title: '"use client"',
     content: (
       <>
         <p className="mb-5 text-white/50">
-          If a generated component uses Motion or React hooks, add
+          If a generated component uses Motion, React hooks, or Three.js, add
           <code className="mx-1 rounded bg-white/10 px-1.5 py-0.5 text-white/70">
             &quot;use client&quot;
           </code>

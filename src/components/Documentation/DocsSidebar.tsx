@@ -7,7 +7,8 @@ import { useState } from "react";
 const sections = [
   { id: "setup", label: "Setup" },
   { id: "tailwind", label: "Tailwind CSS" },
-  { id: "motion", label: "Motion" },
+  { id: "motion", label: "Motion & Icons" },
+  { id: "three", label: "3D (Three.js)" },
   { id: "javascript", label: "JavaScript / React" },
   { id: "component", label: "Your first component" },
   { id: "void-ui", label: "Using Void UI" },
