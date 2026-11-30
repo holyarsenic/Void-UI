@@ -42,8 +42,8 @@ const features: Feature[] = [
 
 const Feature = () => {
   return (
-    <section className="relative flex min-h-dvh w-full items-center overflow-hidden bg-background px-6 py-8 lg:py-16 lg:px-20" id="features">
-      <div className="relative z-10 mx-auto w-full">
+    <section className="relative h-auto w-full flex items-center justify-center overflow-hidden bg-[#050505] text-white" id="features">
+      <div className="relative w-full max-w-[1600px] overflow-hidden bg-background px-6 py-8 lg:py-16 lg:px-20">
 
         <div className="relative mb-12 flex w-full flex-col gap-6 lg:mb-25 lg:flex-row lg:justify-between">
 

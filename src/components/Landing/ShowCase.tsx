@@ -5,13 +5,14 @@ import Link from "next/link";
 
 const ShowCase = () => {
   return (
-    <section className="relative flex min-h-dvh w-full items-center overflow-hidden bg-background px-6 py-8 lg:py-16 lg:px-20" id="showcase">
+    <section className="relative h-auto w-full flex items-center justify-center overflow-hidden bg-[#050505] text-white" id="showcase">
 
+     <div className="relative flex w-full max-w-[1600px] items-center overflow-hidden bg-background px-6 py-8 lg:py-16 lg:px-20">
       <div className="absolute inset-0">
         <Logo className="absolute inset-0 h-full w-full rotate-180 text-foreground/5" />
       </div>
 
-      <div className="relative z-10 w-full">
+      <div className="relative z-10 w-full max-w-[1600px]">
 
         <div className="flex flex-col md:flex-row justify-between gap-10 mb-10 w-full lg:mb-20">
           <div className="w-full lg:w-1/2">
@@ -67,6 +68,7 @@ const ShowCase = () => {
           </div>
         </div>
       </div>
+     </div>
     </section>
   );
 };

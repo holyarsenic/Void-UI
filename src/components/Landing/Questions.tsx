@@ -45,8 +45,8 @@ const Questions = () => {
   };
 
   return (
-    <section className="relative h-auto w-full overflow-hidden bg-[#050505] text-white">
-      <div className="relative z-10 mx-auto flex h-full w-full flex-col px-6 py-16 md:px-10 lg:px-20 lg:py-24">
+    <section className="relative h-auto w-full flex items-center justify-center overflow-hidden bg-[#050505] text-white">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1600px] flex-col px-6 py-16 md:px-10 lg:px-20 lg:py-24">
 
         <div className="relative z-10 w-full lg:w-1/2">
           <p className="mb-4 font-theme text-xs uppercase tracking-[0.3em] text-white/40">

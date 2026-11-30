@@ -17,8 +17,9 @@ const Pricing = () => {
   ];
 
   return (
-    <section className="relative min-h-[95vh] w-full overflow-hidden bg-[#050505] text-white md:min-h-dvh px-6 py-8 lg:py-16 lg:px-20" id="pricing">
+    <section className="relative h-auto w-full flex items-center justify-center overflow-hidden bg-[#050505] text-white" id="pricing">
 
+     <div className="relative w-full max-w-[1600px] overflow-hidden bg-[#050505] text-white h-auto px-6 py-8 lg:py-16 lg:px-20">
       <div className="relative z-10 w-full lg:w-1/2 mb-15">
         <h2 className="text-2xl font-theme font-bold text-foreground md:text-5xl">
           Choose how you build
@@ -29,7 +30,7 @@ const Pricing = () => {
       </div>
       
       <div className="w-full h-full flex flex-col lg:flex-row items-center justify-center gap-6 xl:flex-row">
-        <div className="hidden lg:flex w-[30%] h-[65vh] flex-col justify-between rounded-2xl border-4 border-white/40 bg-white/2 p-10">
+        <div className="hidden lg:flex w-[30%] h-120 flex-col justify-between rounded-2xl border-4 border-white/40 bg-white/2 p-10">
           
           <div className="h-full w-full flex flex-col items-center justify-between pt-10">
             <HashLoader color="#ffffff" size={200}/>
@@ -46,7 +47,7 @@ const Pricing = () => {
           </div>
         </div>
         <div className="w-full lg:w-[70%] h-full rounded-3xl flex flex-col lg:flex-row items-center justify-center gap-6">
-          <div className="w-full sm:w-[80vw] md:w-[70vw] lg:w-1/2 h-120 md:h-[65vh] rounded-2xl border border-white/15 bg-white/5 p-8">
+          <div className="w-full sm:w-[80vw] md:w-[70vw] lg:w-1/2 h-120 rounded-2xl border border-white/15 bg-white/5 p-8">
             <div>
               <h2 className="text-2xl font-semibold">Free</h2>
 
@@ -82,7 +83,7 @@ const Pricing = () => {
             </Link>
               
           </div>
-          <div className="w-full sm:w-[80vw] md:w-[70vw] lg:w-1/2 relative overflow-hidden h-120 lg:h-[65vh] rounded-2xl bg-foreground/60 p-8 text-black shadow-2xl shadow-yellow-600/10">
+          <div className="w-full sm:w-[80vw] md:w-[70vw] lg:w-1/2 relative overflow-hidden h-120 rounded-2xl bg-foreground/60 p-8 text-black shadow-2xl shadow-yellow-600/10">
             <div className="absolute right-5 top-5 rounded-full bg-black/10 px-3 py-1 text-xs font-semibold">
               RECOMMENDED
             </div>
@@ -127,7 +128,7 @@ const Pricing = () => {
           </div>
         </div>
       </div>
-
+     </div>
     </section>
   );
 }

@@ -25,9 +25,9 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative w-full border border-white/20 pt-14 pb-5 lg:pt-20" id="contact">
+    <footer className="relative flex items-center justify-center w-full border border-white/20 pt-14 pb-5 lg:pt-20" id="contact">
 
-      <div className="relative w-full px-6 pb-7 sm:px-10 md:px-20">
+      <div className="relative w-full max-w-[1600px] px-6 pb-7 sm:px-10 md:px-20">
 
         <div className="grid grid-cols-1 gap-14 pb-15 md:grid-cols-12 md:gap-10 lg:gap-20">
           <div className="md:col-span-6 lg:col-span-5">
