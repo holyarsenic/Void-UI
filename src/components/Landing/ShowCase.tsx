@@ -56,7 +56,7 @@ const ShowCase = () => {
             </h3>
 
             <p className="mt-4 max-w-xl text-sm text-white/40 lg:text-base">
-              Start with a simple prompt and create beautiful, production-ready interfaces with AI. Void UI transforms your ideas into modern, animated UI components that are easy to customize and integrate, helping you build polished experiences faster without starting everything from scratch.
+              Start with a simple prompt and create beautiful, production-ready interfaces with AI. Void UI transforms your ideas into modern, animated UI components that you can edit live, preview in real time, save to your project, and integrate without starting from scratch.
             </p>
 
             <Link href="/dashboard">

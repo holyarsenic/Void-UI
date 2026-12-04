@@ -21,14 +21,14 @@ const questions = [
       "Void UI uses Framer Motion and Three.js to bring components to life with smooth transitions, interactive effects, and immersive 3D experiences. Every detail is designed to make your interface stand out.",
   },
   {
-    question: "Can I preview my generated components?",
+    question: "Can I preview and edit my generated components?",
     answer:
-      "Absolutely. Every component comes with a live preview. See your ideas take shape, experiment with different prompts, and fine-tune the result until it feels right.",
+      "Absolutely. Every component comes with a live preview and an editable code panel. Edit the generated code directly, watch the live preview update in real time, and save your changes whenever you're happy with the result.",
   },
   {
     question: "Can I save and organize my creations?",
     answer:
-      "Yes. Your generations are saved so you can revisit them anytime. Organize them into projects, pin your favorites, and keep everything within reach.",
+      "Yes. Your generations and any code edits you save are stored in your workspace so you can revisit them anytime. Organize them into projects, pin your favorites, and keep everything within reach.",
   },
   {
     question: "Can I use Void UI in my own projects?",

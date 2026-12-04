@@ -190,9 +190,9 @@ export default function Example() {
         <ol className="space-y-3 text-sm text-white/50">
           <li>1. Generate a component with a clear prompt (mention 3D if you want a Three.js scene).</li>
           <li>2. Test it interactively in the Live Preview.</li>
-          <li>3. Copy the generated code.</li>
-          <li>4. Install any dependencies it uses (Motion, Lucide, or Three.js).</li>
-          <li>5. Add the component to your project and customize it.</li>
+          <li>3. Edit the generated code directly to tweak styles or behavior, and save your changes.</li>
+          <li>4. Copy the updated code into your project.</li>
+          <li>5. Install any dependencies it uses (Motion, Lucide, or Three.js).</li>
         </ol>
       </>
     ),

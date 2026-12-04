@@ -36,7 +36,7 @@ const features: Feature[] = [
     icon: SlidersHorizontal,
     title: "Fully Yours",
     description:
-      "Customize the layout, style, motion, and behavior to match your product.",
+      "Edit the generated code directly with real-time live preview, save your changes, and customize everything to match your product.",
   },
 ];
 
