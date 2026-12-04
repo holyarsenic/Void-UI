@@ -173,10 +173,9 @@ export default function GeneratedProject({ params }: PageProps) {
           )}
 
           <motion.button
-            whileTap={{ scale: deleting ? 1 : 0.95 }}
             whileHover={{ scale: deleting ? 1 : 1.02 }}
             type="button"
-            className="absolute -top-9 right-1 md:top-2 md:right-4 inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-colors duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 border border-red-500/20 bg-red-950/20 text-red-400 hover:bg-red-500/20 hover:text-red-300 hover:border-red-500/40 backdrop-blur-sm"
+            className="absolute -top-9 right-1 md:top-2 md:right-4 h-8 md:h-9 min-w-20 md:min-w-23 inline-flex items-center justify-center gap-2 px-3 rounded-lg text-xs md:text-sm font-medium transition-colors duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 border border-red-500/20 bg-red-950/20 text-red-400 hover:bg-red-500/20 hover:text-red-300 hover:border-red-500/40 backdrop-blur-sm"
             onClick={handleDelete}
             disabled={deleting}
           >
