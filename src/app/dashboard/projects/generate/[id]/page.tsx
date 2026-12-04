@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Copy, Maximize, ChevronLeft, Check, Pencil, Trash2 } from "lucide-react";
+import { Copy, Maximize, ChevronLeft, Check, Pencil, Trash2, Save } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Logo from "@/assets/Logo/Logo";
@@ -42,6 +42,9 @@ export default function GeneratedProject({ params }: PageProps) {
   const [deleting, setDeleting] = useState(false);
   const [editing, setEditing] = useState(false);
   const [bigScreen, setBigScreen] = useState(false);
+  const [code, setCode] = useState("");
+  const [previewCode, setPreviewCode] = useState("");
+  const [saving, setSaving] = useState(false);
 
   const router = useRouter();
   useEffect(() => {
@@ -62,6 +65,12 @@ export default function GeneratedProject({ params }: PageProps) {
         }
 
         setValue(data);
+        const gens = data?.data?.generations;
+        if (Array.isArray(gens) && gens.length > 0) {
+          const latest = gens[gens.length - 1].result;
+          setCode(latest);
+          setPreviewCode(latest);
+        }
       } catch (error) {
         console.error("Project error:", error);
         toast.error("Something went wrong.");
@@ -73,6 +82,14 @@ export default function GeneratedProject({ params }: PageProps) {
 
     handleProject();
   }, [params]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setPreviewCode(code);
+    }, 350);
+
+    return () => clearTimeout(timer);
+  }, [code]);
 
   if (loading) {
     return (
@@ -141,6 +158,48 @@ export default function GeneratedProject({ params }: PageProps) {
       ? project.generations[project.generations.length - 1]
       : null;
 
+  const isDirty = Boolean(latestGeneration && code !== latestGeneration.result);
+
+  const handleSave = async () => {
+    if (!latestGeneration || !code.trim()) return;
+
+    try {
+      setSaving(true);
+      const res = await fetch(`/api/generations/${latestGeneration.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ result: code }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        toast.error(data.error || "Failed to save changes");
+        return;
+      }
+
+      setValue((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          data: {
+            ...prev.data,
+            generations: prev.data.generations.map((gen) =>
+              gen.id === latestGeneration.id ? { ...gen, result: code } : gen
+            ),
+          },
+        };
+      });
+      setPreviewCode(code);
+      toast.success("Changes saved");
+    } catch (error) {
+      console.error("Save generation error:", error);
+      toast.error("Failed to save changes");
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
     <div className="h-dvh bg-background text-foreground px-3 py-15 md:py-10 md:px-10 lg:px-16 overflow-y-scroll">
       <div className="max-w-7xl">
@@ -151,7 +210,7 @@ export default function GeneratedProject({ params }: PageProps) {
               whileHover={{ x: -2 }}
               whileTap={{ scale: 0.95 }}
               className="flex h-9 w-9 items-center justify-center rounded-lg text-foreground/70 hover:bg-white/20 hover:text-foreground transition-colors cursor-pointer"
-              onClick={() => router.back()}>
+              onClick={() => router.push("/dashboard/projects")}>
               <ChevronLeft className="h-6 w-6" />
             </motion.button>
 
@@ -260,7 +319,7 @@ export default function GeneratedProject({ params }: PageProps) {
                       </div>
 
                       <div className="h-full flex-1 overflow-hidden rounded-xl border border-white/20">
-                        <LivePreview code={latestGeneration.result} />
+                        <LivePreview code={previewCode} />
                       </div>
                     </div>
                   </motion.div>
@@ -269,7 +328,7 @@ export default function GeneratedProject({ params }: PageProps) {
 
               <div className="p-5">
                 <div className="h-130 w-full overflow-y-scroll">
-                    <LivePreview code={latestGeneration.result} />
+                    <LivePreview code={previewCode} />
                 </div>
               </div>
 
@@ -282,22 +341,54 @@ export default function GeneratedProject({ params }: PageProps) {
                   Generated Result
                 </h2>
 
-                <motion.button
-                  type="button"
-                  whileHover={{ scale: 1.08 }}
-                  whileTap={{ scale: 0.9 }}
-                  onClick={() => copy(latestGeneration.result)}
-                  className="text-white/60 hover:text-white">
-                  {copied ? 
-                  (<Check className="h-5 w-5" />) : 
-                  (<Copy className="h-5 w-5" />)}
-                </motion.button>
+                <div className="flex items-center gap-3">
+                  {isDirty && (
+                    <motion.button
+                      type="button"
+                      whileHover={{ scale: 1.04 }}
+                      whileTap={{ scale: 0.96 }}
+                      onClick={handleSave}
+                      disabled={saving}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-medium text-white hover:bg-white/20 transition-colors cursor-pointer disabled:opacity-50"
+                    >
+                      <Save className="h-3.5 w-3.5" />
+                      <span>{saving ? "Saving..." : "Save"}</span>
+                    </motion.button>
+                  )}
+
+                  <motion.button
+                    type="button"
+                    whileHover={{ scale: 1.08 }}
+                    whileTap={{ scale: 0.9 }}
+                    onClick={() => copy(code)}
+                    className="text-white/60 hover:text-white cursor-pointer">
+                    {copied ? 
+                    (<Check className="h-5 w-5" />) : 
+                    (<Copy className="h-5 w-5" />)}
+                  </motion.button>
+                </div>
               </div>
 
               <div className="p-5">
-                <pre className="text-sm text-foreground/90 whitespace-pre-wrap wrap-break-word h-130 overflow-y-scroll void-scrollbar">
-                  {latestGeneration.result}
-                </pre>
+                <textarea
+                  value={code}
+                  onChange={(e) => setCode(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Tab") {
+                      e.preventDefault();
+                      const target = e.currentTarget;
+                      const start = target.selectionStart;
+                      const end = target.selectionEnd;
+                      const next = code.slice(0, start) + "  " + code.slice(end);
+                      setCode(next);
+                      requestAnimationFrame(() => {
+                        target.selectionStart = target.selectionEnd = start + 2;
+                      });
+                    }
+                  }}
+                  spellCheck={false}
+                  className="w-full h-130 resize-none bg-transparent font-mono text-sm leading-relaxed text-foreground/90 outline-none overflow-y-scroll void-scrollbar"
+                />
               </div>
 
             </div>
