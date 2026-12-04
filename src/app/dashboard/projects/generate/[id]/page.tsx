@@ -176,7 +176,7 @@ export default function GeneratedProject({ params }: PageProps) {
             whileTap={{ scale: deleting ? 1 : 0.95 }}
             whileHover={{ scale: deleting ? 1 : 1.02 }}
             type="button"
-            className="absolute -top-9 right-1 md:top-2 md:right-4 inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 border border-red-500/20 bg-red-950/20 text-red-400 hover:bg-red-500/20 hover:text-red-300 hover:border-red-500/40 backdrop-blur-sm"
+            className="absolute -top-9 right-1 md:top-2 md:right-4 inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-colors duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 border border-red-500/20 bg-red-950/20 text-red-400 hover:bg-red-500/20 hover:text-red-300 hover:border-red-500/40 backdrop-blur-sm"
             onClick={handleDelete}
             disabled={deleting}
           >
@@ -184,7 +184,7 @@ export default function GeneratedProject({ params }: PageProps) {
               <HashLoader size={14} color="#f87171" />
             ) : (
               <>
-                <Trash2 className="h-3.5 w-3.5 text-red-400" />
+                <Trash2 className="h-3.5 w-3.5 shrink-0 text-red-400" />
                 <span>Delete</span>
               </>
             )}
