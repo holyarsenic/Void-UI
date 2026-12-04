@@ -34,6 +34,7 @@ const GenerateComp = () => {
     if (!value.trim()) return;
 
     setIsSubmitting(true);
+    let createdProjectId: number | null = null;
 
     try {
 
@@ -54,6 +55,7 @@ const GenerateComp = () => {
       }
 
       const projectId = Number(projectData.data.id);
+      createdProjectId = projectId;
 
       //generate comp
       const generateRes = await fetch("/api/generate", {
@@ -68,6 +70,7 @@ const GenerateComp = () => {
       const generateData = await generateRes.json();
 
       if (!generateRes.ok) {
+        await fetch(`/api/projects/${projectId}`, { method: "DELETE" }).catch(() => {});
         toast.error(generateData.error || "Generation failed");
         return;
       }
@@ -76,6 +79,9 @@ const GenerateComp = () => {
       router.push(`/dashboard/projects/generate/${projectId}`);
 
     } catch (error) {
+      if (createdProjectId) {
+        await fetch(`/api/projects/${createdProjectId}`, { method: "DELETE" }).catch(() => {});
+      }
       console.error("Generation error:", error);
       toast.error("Generation failed. Please try again.");
     } finally {

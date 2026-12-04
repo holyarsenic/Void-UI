@@ -153,15 +153,54 @@ const LivePreview = ({
                       <script type="module">
 
                         import ReactDOM from "react-dom/client";
+                        import * as ReactModule from "react";
 
                         ${compiledCode}
+
+                        const ReactLib = typeof React !== "undefined" ? React : ReactModule;
+
+                        class PreviewErrorBoundary extends ReactLib.Component {
+                          constructor(props) {
+                            super(props);
+                            this.state = { error: null };
+                          }
+                          static getDerivedStateFromError(error) {
+                            return { error };
+                          }
+                          render() {
+                            if (this.state.error) {
+                              return ReactLib.createElement(
+                                "div",
+                                {
+                                  style: {
+                                    margin: "1rem",
+                                    padding: "1rem",
+                                    borderRadius: "0.5rem",
+                                    background: "rgba(239, 68, 68, 0.08)",
+                                    border: "1px solid rgba(239, 68, 68, 0.25)",
+                                    color: "#fca5a5",
+                                    fontFamily: "ui-monospace, monospace",
+                                    fontSize: "12px",
+                                    whiteSpace: "pre-wrap"
+                                  }
+                                },
+                                this.state.error?.message || String(this.state.error)
+                              );
+                            }
+                            return this.props.children;
+                          }
+                        }
 
                         const root = ReactDOM.createRoot(
                           document.getElementById("root")
                         );
 
                         root.render(
-                          React.createElement(App)
+                          ReactLib.createElement(
+                            PreviewErrorBoundary,
+                            null,
+                            ReactLib.createElement(App)
+                          )
                         );
 
                       </script>
