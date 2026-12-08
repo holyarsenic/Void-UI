@@ -1,3 +1,5 @@
+"use client";
+
 import Logo from "@/assets/Logo/Logo";
 import { InteractiveHoverButton } from "../ui/interactive-hover-button";
 import WorkFlow from "@/components/ui/WorkFlow";
@@ -34,14 +36,22 @@ const ShowCase = () => {
 
           <div className="w-full overflow-hidden rounded-2xl border-2 border-white/50 bg-white/10 shadow-2xl shadow-black/30">
             <video
-              className="block h-auto w-full object-cover"
-              autoPlay
-              muted
+              className="block h-auto w-full object-cover cursor-pointer"
+            
               loop
               playsInline
+              preload="metadata"
               disablePictureInPicture
+              onMouseEnter={(e) => e.currentTarget.play().catch(() => {})}
+              onMouseLeave={(e) => e.currentTarget.pause()}
+              onClick={(e) => {
+                e.currentTarget.muted = !e.currentTarget.muted;
+                if (e.currentTarget.paused) {
+                  e.currentTarget.play().catch(() => {});
+                }
+              }}
             >
-              <source src="/Showcase.mp4" type="video/mp4" />
+              <source src="/Void-UI.mp4" type="video/mp4" />
             </video>
           </div>
 
