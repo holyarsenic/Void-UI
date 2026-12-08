@@ -122,6 +122,7 @@ const GenerateComp = () => {
                 variant={"default"}
                 onClick={handleSubmit}
                 disabled={!value.trim() || isSubmitting}
+                aria-label="Generate component"
                 className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-black transition-all hover:scale-105 disabled:opacity-30">
 
                 {isSubmitting ? (
