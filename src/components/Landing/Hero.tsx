@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "motion/react";
 import LightLines from "../ui/light-lines";
 import Logo from "@/assets/Logo/Logo";
 import { ArrowUp } from "lucide-react";
@@ -29,8 +30,20 @@ const Hero = () => {
 
       <div className="relative z-10 flex min-h-screen flex-col items-center justify-center gap-10 px-6 py-8 lg:px-20 lg:py-10">
 
-        <h2 className="font-theme text-base md:text-2xl text-foreground/60 text-center">Describe your vision. Let the void shape your component.</h2>
-        <div className="w-full max-w-2xl">
+        <motion.h2
+          initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="font-theme text-base md:text-2xl text-foreground/60 text-center"
+        >
+          Describe your vision. Let the void shape your component.
+        </motion.h2>
+        <motion.div
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full max-w-2xl"
+        >
           <div className="group relative overflow-hidden rounded-xl md:rounded-3xl border border-white/10 bg-background/30 shadow-2xl shadow-black/20 backdrop-blur-xl transition-all duration-200 focus-within:border-background/20 focus-within:bg-background/40 pb-10">
 
             <textarea
@@ -66,7 +79,7 @@ const Hero = () => {
           <p className="hidden lg:block mt-3 text-center text-sm text-white/40">
             Press Enter to send · Shift + Enter for a new line
           </p>
-        </div>
+        </motion.div>
       </div>
 
       <footer className="absolute bottom-0 left-0 z-10 w-full">

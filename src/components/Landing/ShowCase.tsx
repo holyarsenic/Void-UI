@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import Logo from "@/assets/Logo/Logo";
 import { InteractiveHoverButton } from "../ui/interactive-hover-button";
 import WorkFlow from "@/components/ui/WorkFlow";
@@ -17,7 +18,13 @@ const ShowCase = () => {
       <div className="relative z-10 w-full max-w-[1600px]">
 
         <div className="flex flex-col md:flex-row justify-between gap-10 mb-10 w-full lg:mb-20">
-          <div className="w-full lg:w-1/2">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full lg:w-1/2"
+          >
             <h2 className="font-theme text-2xl font-bold text-white lg:text-5xl">
               From prompt to interface in seconds
             </h2>
@@ -26,18 +33,30 @@ const ShowCase = () => {
               Describe what you imagine. Watch AI interpret your design system and
               deliver production-ready, accessible components effortlessly.
             </p>
-          </div>
-          <div className="w-full lg:w-1/2">
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full lg:w-1/2"
+          >
             <WorkFlow />
-          </div>
+          </motion.div>
         </div>
 
         <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-20">
 
-          <div className="w-full overflow-hidden rounded-2xl border-2 border-white/50 bg-white/10 shadow-2xl shadow-black/30">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full overflow-hidden rounded-2xl border-2 border-white/50 bg-white/10 shadow-2xl shadow-black/30"
+          >
             <video
               className="block h-auto w-full object-cover cursor-pointer"
-            
+              muted
               loop
               playsInline
               preload="metadata"
@@ -51,11 +70,17 @@ const ShowCase = () => {
                 }
               }}
             >
-              <source src="/Void-UI.mp4" type="video/mp4" />
+              <source src="/Void-UI-Film.mp4" type="video/mp4" />
             </video>
-          </div>
+          </motion.div>
 
-          <div className="flex flex-col justify-center items-center md:items-start text-center md:text-left">
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col justify-center items-center md:items-start text-center md:text-left"
+          >
 
             <span className="text-sm font-heading text-foreground">
               Enroll Now
@@ -75,7 +100,7 @@ const ShowCase = () => {
               </InteractiveHoverButton>
             </Link>
     
-          </div>
+          </motion.div>
         </div>
       </div>
      </div>

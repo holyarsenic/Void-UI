@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { motion } from "motion/react";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HashLoader } from "react-spinners";
@@ -20,17 +23,29 @@ const Pricing = () => {
     <section className="relative h-auto w-full flex items-center justify-center overflow-hidden bg-[#050505] text-white" id="pricing">
 
      <div className="relative w-full max-w-[1600px] overflow-hidden bg-[#050505] text-white h-auto px-6 py-8 lg:py-16 lg:px-20">
-      <div className="relative z-10 w-full lg:w-1/2 mb-15">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 w-full lg:w-1/2 mb-15"
+      >
         <h2 className="text-2xl font-theme font-bold text-foreground md:text-5xl">
           Choose how you build
         </h2>
         <p className="mt-4 text-lg text-white/50">
           Start for free, then upgrade when you need more generations, more freedom, and more room to create
         </p>
-      </div>
+      </motion.div>
       
       <div className="w-full h-full flex flex-col lg:flex-row items-center justify-center gap-6 xl:flex-row">
-        <div className="hidden lg:flex w-[30%] h-120 flex-col justify-between rounded-2xl border-4 border-white/40 bg-white/2 p-10">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="hidden lg:flex w-[30%] h-120 flex-col justify-between rounded-2xl border-4 border-white/40 bg-white/2 p-10"
+        >
           
           <div className="h-full w-full flex flex-col items-center justify-between pt-10">
             <HashLoader color="#ffffff" size={200}/>
@@ -45,9 +60,16 @@ const Pricing = () => {
               </p>
             </div>
           </div>
-        </div>
+        </motion.div>
         <div className="w-full lg:w-[70%] h-full rounded-3xl flex flex-col lg:flex-row items-center justify-center gap-6">
-          <div className="w-full sm:w-[80vw] md:w-[70vw] lg:w-1/2 h-120 rounded-2xl border border-white/15 bg-white/5 p-8">
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -6 }}
+            className="w-full sm:w-[80vw] md:w-[70vw] lg:w-1/2 h-120 rounded-2xl border border-white/15 bg-white/5 p-8"
+          >
             <div>
               <h2 className="text-2xl font-semibold">Free</h2>
 
@@ -82,8 +104,15 @@ const Pricing = () => {
               </Button>
             </Link>
               
-          </div>
-          <div className="w-full sm:w-[80vw] md:w-[70vw] lg:w-1/2 relative overflow-hidden h-120 rounded-2xl bg-foreground/60 p-8 text-black shadow-2xl shadow-yellow-600/10">
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -6 }}
+            className="w-full sm:w-[80vw] md:w-[70vw] lg:w-1/2 relative overflow-hidden h-120 rounded-2xl bg-foreground/60 p-8 text-black shadow-2xl shadow-yellow-600/10"
+          >
             <div className="absolute right-5 top-5 rounded-full bg-black/10 px-3 py-1 text-xs font-semibold">
               RECOMMENDED
             </div>
@@ -125,7 +154,7 @@ const Pricing = () => {
             <p className="mt-4 text-center text-xs text-black/50">
               $5.9/month · GST included
             </p>
-          </div>
+          </motion.div>
         </div>
       </div>
      </div>

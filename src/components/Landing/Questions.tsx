@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 
@@ -48,7 +49,13 @@ const Questions = () => {
     <section className="relative h-auto w-full flex items-center justify-center overflow-hidden bg-[#050505] text-white">
       <div className="relative z-10 mx-auto flex h-full w-full max-w-[1600px] flex-col px-6 py-16 md:px-10 lg:px-20 lg:py-24">
 
-        <div className="relative z-10 w-full lg:w-1/2">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 w-full lg:w-1/2"
+        >
           <p className="mb-4 font-theme text-xs uppercase tracking-[0.3em] text-white/40">
             VOID UI · FAQ
           </p>
@@ -61,26 +68,39 @@ const Questions = () => {
             Everything you need to know about Void UI, AI-generated
             components.
           </p>
-        </div>
+        </motion.div>
         
         <div className="mt-16 w-full flex gap-10 items-center justify-between lg:mt-20">
 
-          <Image
-            src="/ReachLight.png"
-            alt="Void UI"
-            width={300}
-            height={200}
-            className="hidden lg:block h-full w-100 border-4 rounded-2xl border-white/60"
-          />
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="hidden lg:block"
+          >
+            <Image
+              src="/ReachLight.png"
+              alt="Void UI"
+              width={300}
+              height={200}
+              className="h-full w-100 border-4 rounded-2xl border-white/60"
+            />
+          </motion.div>
 
           <div className="border-t border-b border-white">
             {questions.map((item, index) => {
               const isOpen = openIndex === index;
 
               return (
-                <div
+                <motion.div
                   key={index}
-                  className="border-b border-white/40">
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  className="border-b border-white/40"
+                >
                   <button
                     type="button"
                     onClick={() => toggleQuestion(index)}
@@ -120,7 +140,7 @@ const Questions = () => {
                       </div>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>

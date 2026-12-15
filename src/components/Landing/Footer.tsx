@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { FaGithub } from "react-icons/fa";
@@ -15,7 +18,7 @@ const RESOURCE_LINKS = [
 
 const Contact_LINKS = [
   { label: "Linkeden", href: "https://www.linkedin.com/in/rohankt4" },
-  { label: "Twitter", href: "https://x.com/holyarsenic"}
+  { label: "Twitter", href: "https://x.com/holyarsenic" },
 ];
 
 const FOOTER_LINK =
@@ -25,10 +28,15 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative flex items-center justify-center w-full border border-white/20 pt-14 pb-5 lg:pt-20" id="contact">
-
+    <motion.footer
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className="relative flex items-center justify-center w-full border border-white/20 pt-14 pb-5 lg:pt-20"
+      id="contact"
+    >
       <div className="relative w-full max-w-[1600px] px-6 pb-7 sm:px-10 md:px-20">
-
         <div className="grid grid-cols-1 gap-14 pb-15 md:grid-cols-12 md:gap-10 lg:gap-20">
           <div className="md:col-span-6 lg:col-span-5">
             <Link href="/" className="flex gap-2 items-center">
@@ -56,10 +64,7 @@ const Footer = () => {
               <ul className="space-y-3.5">
                 {PRODUCT_LINKS.map((link) => (
                   <li key={link.label}>
-                    <a 
-                      key={link.label}
-                      href={link.href} 
-                      className={FOOTER_LINK}>
+                    <a href={link.href} className={FOOTER_LINK}>
                       {link.label}
                     </a>
                   </li>
@@ -75,10 +80,7 @@ const Footer = () => {
               <ul className="space-y-3.5">
                 {RESOURCE_LINKS.map((link) => (
                   <li key={link.label}>
-                    <a
-                      key={link.label}
-                      href={link.href}
-                      className={FOOTER_LINK}>
+                    <a href={link.href} className={FOOTER_LINK}>
                       {link.label}
                     </a>
                   </li>
@@ -94,10 +96,7 @@ const Footer = () => {
               <ul className="space-y-3.5">
                 {Contact_LINKS.map((link) => (
                   <li key={link.label}>
-                    <a 
-                      key={link.label}
-                      href={link.href} 
-                      className={FOOTER_LINK}>
+                    <a href={link.href} className={FOOTER_LINK}>
                       {link.label}
                     </a>
                   </li>
@@ -120,7 +119,7 @@ const Footer = () => {
               className="text-white/60 transition-colors hover:text-white"
               aria-label="X"
             >
-              <FaXTwitter className="text-xl"/>
+              <FaXTwitter className="text-xl" />
             </a>
 
             <a
@@ -130,12 +129,12 @@ const Footer = () => {
               className="text-white/60 transition-colors hover:text-white"
               aria-label="GitHub"
             >
-              <FaGithub className="text-xl"/>
+              <FaGithub className="text-xl" />
             </a>
           </div>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 };
 
