@@ -70,7 +70,7 @@ const ShowCase = () => {
                 }
               }}
             >
-              <source src="/Void-UI-Film.mp4" type="video/mp4" />
+              <source src="/Void-UI.mp4" type="video/mp4" />
             </video>
           </motion.div>
 
