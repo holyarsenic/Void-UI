@@ -10,10 +10,10 @@ const Enroll = () => {
     <div className="relative flex h-full w-full items-center justify-center overflow-hidden border-t border-white/20 bg-background px-6 py-6 lg:px-25 lg:py-15">
       <div className="flex h-100 max-w-[1600px] md:h-115 w-full items-center justify-between bg-gray-500/10 px-8 sm:px-12 md:px-20">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
           className="max-w-2xl"
         >
           <h1 className="text-3xl font-theme text-white sm:text-5xl md:text-6xl">

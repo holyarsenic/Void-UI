@@ -29,10 +29,10 @@ const Footer = () => {
 
   return (
     <motion.footer
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.35, ease: "easeOut" }}
       className="relative flex items-center justify-center w-full border border-white/20 pt-14 pb-5 lg:pt-20"
       id="contact"
     >

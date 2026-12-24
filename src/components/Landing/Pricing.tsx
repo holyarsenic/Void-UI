@@ -24,10 +24,10 @@ const Pricing = () => {
 
      <div className="relative w-full max-w-[1600px] overflow-hidden bg-[#050505] text-white h-auto px-6 py-8 lg:py-16 lg:px-20">
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.35, ease: "easeOut" }}
         className="relative z-10 w-full lg:w-1/2 mb-15"
       >
         <h2 className="text-2xl font-theme font-bold text-foreground md:text-5xl">
@@ -40,10 +40,10 @@ const Pricing = () => {
       
       <div className="w-full h-full flex flex-col lg:flex-row items-center justify-center gap-6 xl:flex-row">
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
           className="hidden lg:flex w-[30%] h-120 flex-col justify-between rounded-2xl border-4 border-white/40 bg-white/2 p-10"
         >
           
@@ -63,11 +63,10 @@ const Pricing = () => {
         </motion.div>
         <div className="w-full lg:w-[70%] h-full rounded-3xl flex flex-col lg:flex-row items-center justify-center gap-6">
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -6 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.35, delay: 0.05, ease: "easeOut" }}
             className="w-full sm:w-[80vw] md:w-[70vw] lg:w-1/2 h-120 rounded-2xl border border-white/15 bg-white/5 p-8"
           >
             <div>
@@ -106,11 +105,10 @@ const Pricing = () => {
               
           </motion.div>
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -6 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.35, delay: 0.1, ease: "easeOut" }}
             className="w-full sm:w-[80vw] md:w-[70vw] lg:w-1/2 relative overflow-hidden h-120 rounded-2xl bg-foreground/60 p-8 text-black shadow-2xl shadow-yellow-600/10"
           >
             <div className="absolute right-5 top-5 rounded-full bg-black/10 px-3 py-1 text-xs font-semibold">

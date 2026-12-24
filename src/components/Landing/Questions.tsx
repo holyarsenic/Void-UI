@@ -50,10 +50,10 @@ const Questions = () => {
       <div className="relative z-10 mx-auto flex h-full w-full max-w-[1600px] flex-col px-6 py-16 md:px-10 lg:px-20 lg:py-24">
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
           className="relative z-10 w-full lg:w-1/2"
         >
           <p className="mb-4 font-theme text-xs uppercase tracking-[0.3em] text-white/40">
@@ -72,13 +72,7 @@ const Questions = () => {
         
         <div className="mt-16 w-full flex gap-10 items-center justify-between lg:mt-20">
 
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden lg:block"
-          >
+          <div className="hidden lg:block">
             <Image
               src="/ReachLight.png"
               alt="Void UI"
@@ -86,7 +80,7 @@ const Questions = () => {
               height={200}
               className="h-full w-100 border-4 rounded-2xl border-white/60"
             />
-          </motion.div>
+          </div>
 
           <div className="border-t border-b border-white">
             {questions.map((item, index) => {
@@ -95,10 +89,10 @@ const Questions = () => {
               return (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 8 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.45, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.3, delay: index * 0.03, ease: "easeOut" }}
                   className="border-b border-white/40"
                 >
                   <button

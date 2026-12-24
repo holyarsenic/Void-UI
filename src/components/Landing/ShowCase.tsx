@@ -19,10 +19,10 @@ const ShowCase = () => {
 
         <div className="flex flex-col md:flex-row justify-between gap-10 mb-10 w-full lg:mb-20">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
             className="w-full lg:w-1/2"
           >
             <h2 className="font-theme text-2xl font-bold text-white lg:text-5xl">
@@ -35,10 +35,10 @@ const ShowCase = () => {
             </p>
           </motion.div>
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.35, delay: 0.05, ease: "easeOut" }}
             className="w-full lg:w-1/2"
           >
             <WorkFlow />
@@ -48,10 +48,10 @@ const ShowCase = () => {
         <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-20">
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
             className="w-full overflow-hidden rounded-2xl border-2 border-white/50 bg-white/10 shadow-2xl shadow-black/30"
           >
             <video
@@ -75,10 +75,10 @@ const ShowCase = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.35, delay: 0.05, ease: "easeOut" }}
             className="flex flex-col justify-center items-center md:items-start text-center md:text-left"
           >
 

@@ -51,10 +51,10 @@ const Feature = () => {
         <div className="relative mb-12 flex w-full flex-col gap-6 lg:mb-25 lg:flex-row lg:justify-between">
 
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
             className="relative z-10 w-full lg:w-1/2"
           >
             <h2 className="text-2xl font-theme font-bold text-foreground md:text-5xl lg:text-5xl">
@@ -83,11 +83,10 @@ const Feature = () => {
           {features.map((feature, ind) => (
             <motion.div
               key={feature.count}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, delay: ind * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -4 }}
+              transition={{ duration: 0.35, delay: ind * 0.04, ease: "easeOut" }}
               className={`group border-2 border-foreground/50 p-4 transition-colors ${ind % 2 === 0 ? "bg-background" : "bg-foreground/20"} duration-300 md:p-6 lg:p-7`}>
               <div className="flex items-center justify-between">
                 <feature.icon className="size-5 text-foreground/50" />
