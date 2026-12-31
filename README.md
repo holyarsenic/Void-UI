@@ -108,7 +108,8 @@ Describe a component in plain words and watch it render in the live preview.
 |                |                                                                                           |
 | -------------- | ----------------------------------------------------------------------------------------- |
 | Prompt to UI   | Describe a component in plain language and get a finished one back                        |
-| Live preview   | See the generated component render as soon as it is ready                                 |
+| Live preview   | See generated React, Motion, and Three.js 3D components render immediately                |
+| Live editing   | Edit generated code directly with real-time preview updates and save your changes         |
 | Projects       | Group generations into projects and pin the ones you want close                           |
 | History        | Every generation is saved, so you can reopen and compare earlier results                  |
 | Sign in        | Google sign-in through NextAuth, with sessions stored in PostgreSQL                       |
@@ -133,15 +134,19 @@ pnpm dev
 
 Then open [http://localhost:3000](http://localhost:3000).
 
-Before the app can generate, sign you in, or take payments, create a `.env` file in the project root with:
+Before the app can generate, sign you in, or take payments, copy `.env.example` to `.env` and fill in your values:
 
-- your PostgreSQL connection string for Prisma
-- a NextAuth secret
-- your Google OAuth client credentials
-- a Google Gemini API key
-- your Dodo Payments keys
+```bash
+cp .env.example .env
+```
 
-<!-- Add the exact variable names from your code here, for example in a fenced env block. -->
+Required variables:
+
+- `DATABASE_URL` — PostgreSQL connection string for Prisma
+- `AUTH_SECRET` and `NEXTAUTH_URL` — NextAuth secret and app URL
+- `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` — Google OAuth credentials
+- `GEMINI_API_KEY` (and optional `GEMINI_MODEL`) — Google Gemini API key
+- `DODO_API_KEY`, `DODO_ENVIRONMENT`, `DODO_PRO_PRODUCT_ID`, `DODO_WEBHOOK_KEY` — Dodo Payments keys
 
 Next.js 16 works best on a current Node.js release, so Node.js 20 or newer is recommended. The repository uses pnpm as its package manager.
 
@@ -168,7 +173,8 @@ Authentication runs through NextAuth with the Prisma adapter, and billing runs t
 ## Features
 
 - **Prompt-driven generation** with a purpose-built system prompt
-- **Live preview** of generated components
+- **Live preview** of generated components (including Three.js 3D structures)
+- **Live code editor** to tweak generated code in real time and save changes
 - **Recent generations** list on the generate page
 - **Projects** with create, rename, delete and pin
 - **Generation history** page
@@ -224,6 +230,7 @@ Prisma manages five models: `User`, `Account`, `Session`, `Project` and `Generat
 | :------------------------- | :--------------------------------------- |
 | `/api/auth/[...nextauth]`  | NextAuth sign-in, sign-out and session   |
 | `/api/generate`            | Generates a component from a prompt      |
+| `/api/generations/[id]`    | Saves edited code for a generation       |
 | `/api/projects`            | Lists and creates projects               |
 | `/api/projects/[id]`       | Operations on a single project           |
 | `/api/projects/[id]/pin`   | Pins or unpins a project                 |
@@ -296,7 +303,7 @@ pnpm lint
 pnpm typecheck
 ```
 
-Ideas and bug reports are welcome in [issues](https://github.com/holyarsenic/Void-UI/issues).
+Ideas and bug reports are welcome in [issues](https://github.com/holyarsenic/Void-UI/issues). See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup details and [SECURITY.md](SECURITY.md) for reporting security issues.
 
 ## Star history
 
